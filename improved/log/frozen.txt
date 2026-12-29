@@ -1,0 +1,94 @@
+FROZEN NOTE, study 3270, written before any code was run
+Clock (from `date`): Tue Dec 29 11:56:39 PST 2026
+
+Study: Krzywdzinski (2017), "Automation, skill requirements and labour-use strategies: high-wage and low-wage approaches to
+high-tech manufacturing in the automotive industry", New Technology, Work and Employment 32(3), 247-267.
+Version used: accepted manuscript from EconStor (hdl.handle.net/10419/199008), sha256 2e9bbe09...f8a4 (PDF).
+Page numbers below are the article pages printed in the footer of that copy.
+
+APPROACH. Code of ours from the paper; the survey answers are not published. Materials search (6 requests, 29 Dec): gh search repos (author; title words)
+0 results; tools/datacite_search.py 0 candidates; DataCite by author 50 records, no dataset of this survey; Zenodo by creator
+0, by free text no match; GESIS search refused (403, for the browser). The paper cites the survey as an unpublished dataset
+(reference list, Krzywdzinski et al. 2016). Level reachable: 4, mark "our code, never run on the authors' data".
+
+MAIN NUMBER. Figure 1, p. 256 (and text p. 256): among plants with strongly or predominantly automated production, the median
+answer to "share of production jobs requiring max. one-week training" (Table 2 variable Share_1week_jobs, 5 bands) is band 1
+(0-19 per cent) in Germany and band 3 (40-59 per cent) in CEE; Mann-Whitney test p = 0.0016. Figure 1 prints the share of
+plants in each band by region.
+Runner-up of the same kind: Figure 2, p. 257, Share_vet_jobs, medians band 3 (Germany) and band 1 (CEE), p = 0.0118.
+
+WHAT THE CODE DOES (code/): read one plant-level survey file (one row per responding plant), keep plants whose automation
+answer is in the kept codes, map Country to region, drop blanks of the outcome variable only, tabulate the share of plants in
+each band by region (unweighted), the median band by region, and the two-sided Mann-Whitney test of the band codes between
+regions. Output for Share_1week_jobs (Figure 1) and Share_vet_jobs (Figure 2).
+
+EXPECTED FILE SHAPE (from Table 2, p. 255, and the Data section, pp. 253-254): one row per respondent plant; columns
+Plant_id, Country (1 Germany, 2 Poland, 3 Czechia, 4 Slovakia, 5 Hungary), Automation (5 points), Share_1week_jobs,
+Share_6months_jobs, Share_vet_jobs (1-5), Share_fixed, Share_agency (1-7), Labor_turnover, Org_degree (continuous),
+Lead_plant (1-3). Blanks are empty cells. CSV or Stata .dta (read by extension).
+
+CHOICES THE PAPER LEAVES OPEN (each a switch in code/settings.json):
+S1 automation_codes_kept = [1, 2]. p. 253: only "strongly" or "predominantly" automated production is kept.
+S2 automation coding order: 1 strongly automated, 2 predominantly automated, 3 mixed, 4 predominantly manual, 5 completely
+   manual, the order the paper lists them (p. 253). The real file's coding is not printed; if reversed, set S1 to [4, 5].
+S3 region_map: 1 -> Germany; 2, 3, 4, 5 -> CEE (Table 2 Country; p. 253 names Poland, Czech Republic, Slovakia, Hungary).
+S4 blanks: dropped for the variable at hand only (Table 2 Obs differs by variable: 98, 98, 97 of 100 plants). A blank is never
+   a zero. A code outside 1-5 stops the run.
+S5 a plant with a blank automation answer is not selected (p. 253 selects on the answer).
+S6 median_rule = "stata_p50": average of the two middle values when n is even (Stata summarize, detail; tabstat); a value
+   k + 0.5 is reported as "between band k and band k+1". Options "lower", "upper". Place: Table 2 Median column (p. 255),
+   Figure 1 (p. 256). Reason: the author used Stata (meologit, p. 256), and Table 2 medians are Stata-style summary figures.
+S7 mw_test = "normal_ties": two-sided, normal approximation, variance corrected for ties, no continuity correction, as Stata's
+   ranksum. Options "normal_ties_continuity", "exact" (permutation, for diagnostics). Place: captions of Figures 1 and 2.
+S8 n_germany_source = "article_p253" (145 German respondents) or "report_2019_p16" (142, the project report of 2019 on the
+   same survey). It sets only which count the real-data gate in test/ expects; the code itself reports the count it finds.
+   Default the article, as it is the version scored.
+S9 no weights: shares are shares of plants (the paper names no weight).
+S10 shares are rounded to one decimal for display only; medians and tests use the codes.
+
+CHECKS
+C1 (test step on printed values, test/ only): integer counts per band are rebuilt from the printed shares of Figure 1 and
+   Figure 2: for each bar, the smallest n such that integer counts with sum n round (one decimal) to every printed share; Table 2
+   Obs (98 for Share_1week_jobs, 97 for Share_vet_jobs) is the cross-check of the two n. Our Mann-Whitney function (S7 default)
+   on these counts must give p = 0.0016 (Figure 1) and p = 0.0118 (Figure 2). Match rule, in full: within 4 percent in levels
+   and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no
+   effect", it must round to the printed digits. Both conditions hold together. The p values are printed in four decimals: they
+   must round to them. Our median function on the rebuilt answers must give bands 1 and 3 (Figure 1), 3 and 1 (Figure 2).
+   This check is a last step on numbers the authors printed as results: it tests our code, it does not raise the level.
+   The other S7 options are run on the same counts only as diagnostics, after the default.
+C2 hand-made fixture files with answers worked out by hand (counts, shares, medians, n by region).
+C3 made-up full files (generator in test/): a second, independent implementation in test/ (plain loops) must agree with code/.
+C4 real-data gate (only when the authors' file is given): respondents by region 145 or 142 (S8) and 125; selected plants 75
+   and 25 (p. 254, Table 1); Obs 98 and 97 (Table 2). Printed counts live in test/ only.
+
+GENERATOR OF MADE-UP FILES (test/): region sizes drawn at random (Germany 110 to 170, CEE 95 to 155, never equal to a printed
+count), automation and answer bands from generic distributions that do not copy any printed share, median or count; blanks
+at random in every variable. No printed target goes into code/ or into the generator.
+
+PLANTED ERRORS THAT MUST FAIL THE TESTS (tested before the check):
+E1 automation cut too wide (codes 1-3, mixed production kept). E2 cut too narrow (code 1 only). E3 a CEE country put in
+Germany (Hungary as Germany). E4 a CEE country dropped. E5 the median of the ordered bands computed as a rounded mean.
+E6 blanks coded as zero (or as band 1). E7 the Mann-Whitney variance without the tie correction. E8 shares computed over all
+plants of the region including blanks.
+
+WHAT I HAD SEEN BEFORE WRITING THIS: Figures 1 and 2 with their printed shares and p values, Tables 1 and 2, the text of
+pp. 253-257. By eye, the printed shares of Figure 1 fit 73 German and 25 CEE plants, and those of Figure 2 fit 74 and 23
+(sums 98 and 97, as Table 2 Obs). No p value had been computed by me.
+
+Added before any run, clock Tue Dec 29 11:58:48 PST 2026: Figure 2 read at 300 dpi. CEE bar from the bottom:
+60.9 (0-19), 13.0 (20-39, same grey as the German 16.2), 13.0 (40-59, hatched), no 60-79 segment, 13.0 (80-100). This is the
+reading used in test/targets.json. Figure 1 bands as printed: Germany 61.6, 20.6, 8.2, 4.1, 5.5; CEE 32.0, 16.0, 20.0, 8.0, 24.0.
+
+Added before any run, clock Tue Dec 29 11:59:11 PST 2026: the generator draws region sizes from 150 to 190 (Germany) and 130 to 170 (CEE),
+ranges that hold no printed count, so that no printed count is written into the generator (it replaces 110-170 and 95-155).
+
+Added after the first run of the checks, before any p value was computed, clock Tue Dec 29 12:01:03 PST 2026:
+The rebuild rule of C1 (plain rounding of k/n to every printed share) found no n below 400 for the German bar of Figure 1:
+the code stopped there, so no test statistic was computed. With n = 73 the shares are 61.64, 20.55, 8.22, 4.11, 5.48: four
+round to the printed digits and 20.55 is printed 20.6 (rounding the bar so that it sums to 100.0 gives exactly the printed
+bar; plain rounding gives 99.9). New rule for C1: the smallest n with every share within 0.06 of the printed value (one unit of
+the last printed digit plus rounding), and the two bars of a figure must sum to Table 2 Obs. Result of that rule (seen now):
+Figure 1 Germany 73 plants, CEE 25 (sum 98 = Obs); Figure 2 Germany 74, CEE 23 (sum 97 = Obs). The C1 share check then compares
+our shares with the printed ones within 0.06 as well. Nothing else changes.
+
+[Public copy, 29 December 2026: "ROUTE. Route 3 of the round note of 28 December." was replaced by an approach line (an internal name).]

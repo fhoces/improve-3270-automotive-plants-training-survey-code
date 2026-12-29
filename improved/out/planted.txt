@@ -1,0 +1,12 @@
+CAUGHT	E1 automation cut too wide (mixed kept)	27 passed, 35 failed	first failing: C2 fixture figure1 Germany: n
+CAUGHT	E2 automation cut too narrow (strongly only)	23 passed, 39 failed	first failing: C2 fixture figure1 Germany: n
+CAUGHT	E3 Hungary put in Germany	25 passed, 37 failed	first failing: C2 fixture figure1 Germany: n
+CAUGHT	E4 Hungary dropped	40 passed, 22 failed	first failing: C2 fixture figure1 CEE: n
+CAUGHT	E5 median of the bands as a rounded mean	49 passed, 13 failed	first failing: C1 figure1 Germany: median band
+CAUGHT	E6a blanks coded as zero	16 passed, 3 failed	first failing: crash: SystemExit: STOP: Share_1week_jobs has codes outside [1, 2, 3, 4, 5]: [0.0]
+CAUGHT	E6b blanks coded as band 1	31 passed, 31 failed	first failing: C2 fixture figure1 Germany: n
+CAUGHT	E7 Mann-Whitney variance without the tie correction	52 passed, 10 failed	first failing: C1 figure1: Mann-Whitney p (normal_ties), printed Figure 1, p. 256
+CAUGHT	E8 shares over all plants of the region, blanks included	35 passed, 27 failed	first failing: C2 fixture figure1 Germany: n
+CAUGHT	E9 Stata value labels read in place of the codes	57 passed, 1 failed	first failing: crash: ZeroDivisionError: float division by zero
+CAUGHT	E10 automation cut written as at most 2 (missing codes 0 or below kept)	58 passed, 4 failed	first failing: C5 fixture with missing automation codes figure1 Germany: counts unchanged
+11 of 11 planted errors caught

@@ -1,0 +1,55 @@
+{
+  "survey_file": {
+    "value": ["survey.dta", "survey.csv"],
+    "place": "none: the authors' plant-level survey file is unpublished (reference list, Krzywdzinski et al. 2016)",
+    "note": "first name found in the inputs folder is used"
+  },
+  "automation_codes_kept": {
+    "value": [1, 2],
+    "place": "p. 253: only plants with strongly or predominantly automated production; p. 254: mixed production excluded",
+    "options": "[1, 2] default; [1] strongly only; [4, 5] if the real file codes the scale in reverse order"
+  },
+  "automation_coding": {
+    "value": {"1": "strongly automated", "2": "predominantly automated", "3": "mixed", "4": "predominantly manual", "5": "completely manual"},
+    "place": "p. 253 lists the five answers in this order; the codes of the real file are not printed"
+  },
+  "region_map": {
+    "value": {"1": "Germany", "2": "CEE", "3": "CEE", "4": "CEE", "5": "CEE"},
+    "place": "Table 2 (p. 255), variable Country: 1 Germany, 2 Poland, 3 Czechia, 4 Slovakia, 5 Hungary; p. 253 names the four CEE countries"
+  },
+  "blank_rule": {
+    "value": "drop_per_variable",
+    "place": "Table 2 (p. 255): the number of answers (Obs) differs by variable, so blanks are dropped variable by variable; a blank is never a zero"
+  },
+  "valid_bands": {
+    "value": [1, 2, 3, 4, 5],
+    "place": "Table 2 (p. 255): 1 = 0-19%, 2 = 20-39%, 3 = 40-59%, 4 = 60-79%, 5 = 80-100%; a code outside stops the run"
+  },
+  "band_labels": {
+    "value": {"1": "0-19%", "2": "20-39%", "3": "40-59%", "4": "60-79%", "5": "80-100%"},
+    "place": "Table 2 (p. 255)"
+  },
+  "outcomes": {
+    "value": {"figure1": "Share_1week_jobs", "figure2": "Share_vet_jobs"},
+    "place": "Figure 1 (p. 256) and Figure 2 (p. 257); variable names of Table 2 (p. 255)"
+  },
+  "median_rule": {
+    "value": "stata_p50",
+    "place": "Table 2 Median column (p. 255) and Figure 1 (p. 256); the author used Stata (meologit, p. 256)",
+    "options": "stata_p50 (average of the two middle values when n is even; k+0.5 means between band k and k+1), lower, upper"
+  },
+  "mw_test": {
+    "value": "normal_ties",
+    "place": "captions of Figures 1 and 2 name a Mann-Whitney test; the variant is not printed",
+    "options": "normal_ties (Stata ranksum: two-sided, normal approximation, tie-corrected variance, no continuity correction), normal_ties_continuity, exact"
+  },
+  "n_germany_source": {
+    "value": "article_p253",
+    "place": "p. 253 of the article and pp. 16-17 of the 2019 project report on the same survey give different counts of German respondents (the counts are in test/targets.json)",
+    "options": "article_p253, report_2019_p16; sets only the count the real-data gate in test/ expects"
+  },
+  "weights": {
+    "value": "none",
+    "place": "the paper names no weight; shares are shares of plants"
+  }
+}

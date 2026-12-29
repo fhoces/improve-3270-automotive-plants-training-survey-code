@@ -1,0 +1,13 @@
+choice	value	place in the paper
+survey_file	["survey.dta", "survey.csv"]	none: the authors' plant-level survey file is unpublished (reference list, Krzywdzinski et al. 2016)
+automation_codes_kept	[1, 2]	p. 253: only plants with strongly or predominantly automated production; p. 254: mixed production excluded
+automation_coding	{"1": "strongly automated", "2": "predominantly automated", "3": "mixed", "4": "predominantly manual", "5": "completely manual"}	p. 253 lists the five answers in this order; the codes of the real file are not printed
+region_map	{"1": "Germany", "2": "CEE", "3": "CEE", "4": "CEE", "5": "CEE"}	Table 2 (p. 255), variable Country: 1 Germany, 2 Poland, 3 Czechia, 4 Slovakia, 5 Hungary; p. 253 names the four CEE countries
+blank_rule	"drop_per_variable"	Table 2 (p. 255): the number of answers (Obs) differs by variable, so blanks are dropped variable by variable; a blank is never a zero
+valid_bands	[1, 2, 3, 4, 5]	Table 2 (p. 255): 1 = 0-19%, 2 = 20-39%, 3 = 40-59%, 4 = 60-79%, 5 = 80-100%; a code outside stops the run
+band_labels	{"1": "0-19%", "2": "20-39%", "3": "40-59%", "4": "60-79%", "5": "80-100%"}	Table 2 (p. 255)
+outcomes	{"figure1": "Share_1week_jobs", "figure2": "Share_vet_jobs"}	Figure 1 (p. 256) and Figure 2 (p. 257); variable names of Table 2 (p. 255)
+median_rule	"stata_p50"	Table 2 Median column (p. 255) and Figure 1 (p. 256); the author used Stata (meologit, p. 256)
+mw_test	"normal_ties"	captions of Figures 1 and 2 name a Mann-Whitney test; the variant is not printed
+n_germany_source	"article_p253"	p. 253 of the article and pp. 16-17 of the 2019 project report on the same survey give different counts of German respondents (the counts are in test/targets.json)
+weights	"none"	the paper names no weight; shares are shares of plants

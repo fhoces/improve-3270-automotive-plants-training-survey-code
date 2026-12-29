@@ -1,0 +1,12 @@
+{
+  "_note": "Printed values of the paper. They live in test/ only. Shares in percent by band 1 to 5 (0-19, 20-39, 40-59, 60-79, 80-100).",
+  "figure1": {"place": "Figure 1, p. 256", "variable": "Share_1week_jobs",
+              "shares": {"Germany": [61.6, 20.6, 8.2, 4.1, 5.5], "CEE": [32.0, 16.0, 20.0, 8.0, 24.0]},
+              "median_band": {"Germany": 1, "CEE": 3}, "p": 0.0016, "p_digits": 4, "obs_table2": 98},
+  "figure2": {"place": "Figure 2, p. 257", "variable": "Share_vet_jobs",
+              "shares": {"Germany": [28.4, 16.2, 21.6, 25.7, 8.1], "CEE": [60.9, 13.0, 13.0, 0.0, 13.0]},
+              "median_band": {"Germany": 3, "CEE": 1}, "p": 0.0118, "p_digits": 4, "obs_table2": 97},
+  "real_data_gate": {"respondents": {"Germany": {"article_p253": 145, "report_2019_p16": 142}, "CEE": 125},
+                     "selected": {"Germany": 75, "CEE": 25},
+                     "place": "p. 253 (respondents, selected plants), Table 1 p. 254, Table 2 p. 255 (Obs); project report 2019, pp. 16-17"}
+}

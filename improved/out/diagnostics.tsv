@@ -1,0 +1,15 @@
+figure	variant	p_or_median	printed
+figure1	Mann-Whitney normal_ties	0.001586	0.0016
+figure1	Mann-Whitney normal_ties_continuity	0.001611	0.0016
+figure1	Mann-Whitney exact	0.001301	0.0016
+figure1	Mann-Whitney normal, no tie correction	0.003965	0.0016
+figure1	median stata_p50 Germany / CEE	1.0 / 3.0	1 / 3
+figure1	median lower Germany / CEE	1.0 / 3.0	1 / 3
+figure1	median upper Germany / CEE	1.0 / 3.0	1 / 3
+figure2	Mann-Whitney normal_ties	0.011755	0.0118
+figure2	Mann-Whitney normal_ties_continuity	0.011902	0.0118
+figure2	Mann-Whitney exact	0.011314	0.0118
+figure2	Mann-Whitney normal, no tie correction	0.014919	0.0118
+figure2	median stata_p50 Germany / CEE	3.0 / 1.0	3 / 1
+figure2	median lower Germany / CEE	3.0 / 1.0	3 / 1
+figure2	median upper Germany / CEE	3.0 / 1.0	3 / 1
