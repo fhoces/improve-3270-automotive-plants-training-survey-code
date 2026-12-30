@@ -5,8 +5,8 @@
 | Study | Automation, Skill Requirements, and Labour-Use Strategies. High-wage and Low-wage Approaches to High-tech Manufacturing in the Automotive Industry |
 | Authors | Martin Krzywdzinski, 2017 |
 | Version used | Accepted manuscript of the article in New Technology, Work and Employment 32(3), 247-267, from EconStor, https://hdl.handle.net/10419/199008 |
-| Census score before | 3 of 7: method described in detail (the author's own survey of employee representatives in car supplier plants, with the questions, the answer options, the choice of plants and the tests printed); no code or data published |
-| Census score after | 4 of 7: code for the steps from the survey answers to Figures 1 and 2, written from the paper; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (the author's own survey of employee representatives in car supplier plants, with the questions, the answer options, the choice of plants and the tests printed); no code or data published |
+| Census score after | 3 of 6: code for the steps from the survey answers to Figures 1 and 2, written from the paper; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.05 dollars at API list prices: 2.62 for the searches, the code and its checks and 2.43 for the second check and this repository |
